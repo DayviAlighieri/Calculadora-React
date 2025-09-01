@@ -1,0 +1,178 @@
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .calculadora {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 
+                0 8px 32px rgba(31, 38, 135, 0.37),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            max-width: 350px;
+            width: 100%;
+        }
+
+        .resultado {
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+            font-size: 2.5rem;
+            font-weight: 300;
+            text-align: right;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            word-break: break-all;
+            overflow: hidden;
+        }
+
+        .botoes {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .botao {
+            height: 70px;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .botao:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .botao:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .botao.clear {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a5a);
+            grid-column: span 2;
+        }
+
+        .botao.clear:hover {
+            background: linear-gradient(135deg, #ff5252, #e53935);
+        }
+
+        .botao.operador {
+            background: linear-gradient(135deg, #4ecdc4, #44a08d);
+        }
+
+        .botao.operador:hover {
+            background: linear-gradient(135deg, #26d0ce, #2a9d8f);
+        }
+
+        .botao.numero {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .botao.numero:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        .botao.igual {
+            background: linear-gradient(135deg, #a8e6cf, #88d8a3);
+            grid-column: span 2;
+        }
+
+        .botao.igual:hover {
+            background: linear-gradient(135deg, #7fcdcd, #6ab7a8);
+        }
+
+        .botao.zero {
+            grid-column: span 2;
+        }
+
+        @media (max-width: 480px) {
+            .calculadora {
+                padding: 20px;
+                margin: 10px;
+            }
+            
+            .resultado {
+                font-size: 2rem;
+                min-height: 70px;
+                padding: 15px;
+            }
+            
+            .botao {
+                height: 60px;
+                font-size: 1.3rem;
+            }
+            
+            .botoes {
+                gap: 10px;
+            }
+        }
+
+        /* Animação de entrada */
+        .calculadora {
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Efeito ripple nos botões */
+        .botao {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .botao::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            transition: width 0.6s, height 0.6s, top 0.6s, left 0.6s;
+            transform: translate(-50%, -50%);
+        }
+
+        .botao:active::before {
+            width: 100px;
+            height: 100px;
+        }
